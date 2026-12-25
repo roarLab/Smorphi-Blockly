@@ -1409,7 +1409,11 @@ Blockly.BlockSvg.prototype.addSelect = function() {
   Blockly.addClass_(/** @type {!Element} */ (this.svgGroup_),
                     'blocklySelected');
   // Move the selected block to the top of the stack.
-  this.svgGroup_.parentNode.appendChild(this.svgGroup_);
+  // Skip this in the flyout: it selects on mouseover, and re-inserting the
+  // element under the pointer makes Chromium send the mousedown to its parent.
+  if (!this.isInFlyout) {
+    this.svgGroup_.parentNode.appendChild(this.svgGroup_);
+  }
 };
 
 /**
